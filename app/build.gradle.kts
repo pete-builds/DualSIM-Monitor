@@ -6,7 +6,10 @@ plugins {
 android {
     namespace = "com.petebuilds.dualsimmonitor"
     compileSdk {
-        version = release(37)
+        // Compose 1.13 needs 37.1 or later to compile against. targetSdk is separate and stays at 37.
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
